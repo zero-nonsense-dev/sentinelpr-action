@@ -1,0 +1,32 @@
+
+name: 'SentinelPR – AI Pull Request Reviewer'
+description: 'AI-assisted PR reviews with policy-aware checks and high-signal comments.'
+author: 'Zero Nonsense Dev'
+branding:
+  icon: 'shield'
+  color: 'purple'
+inputs:
+  provider:
+    description: 'llm provider: azure-openai|openai'
+    required: true
+    default: 'azure-openai'
+  model:
+    description: 'Model or Azure deployment name (e.g., gpt-4o-mini or my-aoai-deployment)'
+    required: true
+  policy_path:
+    description: 'Path to YAML policy (rules/severity).'
+    required: false
+    default: '.github/sentinelpr.yml'
+  max_diff_kb:
+    description: 'Max diff size to analyze (KB).'
+    required: false
+    default: '256'
+  github-token:
+    description: 'GitHub token (defaults to the job token)'
+    required: false
+outputs:
+  summary:
+    description: 'Short summary of findings'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
