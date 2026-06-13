@@ -51,19 +51,11 @@ async function reviewWithAzureOpenAI(prompt: string, model: string): Promise<str
 }
 
 function buildPrompt(pr: any, changes: FileChange[], policyYaml: string | undefined): string {
-  const policySection = policyYaml ? `
-
-Policy:
-${policyYaml}
-
-` : '
-';
+  const policySection = policyYaml ? `\n\nPolicy:\n${policyYaml}\n\n` : '\n';
   const diffBlock = changes.map(c => `### ${c.filename}
 \`\`\`diff
 ${c.patch}
-\`\`\``).join('
-
-');
+\`\`\``).join('\n\n');
   return `PR #${pr.number}: ${pr.title}
 Base: ${pr.base.ref}   Head: ${pr.head.ref}${policySection}
 Please review the following file diffs and produce:
@@ -119,9 +111,7 @@ async function run() {
       body: review
     });
 
-    core.setOutput('summary', review.split('
-').slice(0, 5).join('
-'));
+    core.setOutput('summary', review.split('\n').slice(0, 5).join('\n'));
   } catch (err: any) {
     core.setFailed(err.message);
   }
