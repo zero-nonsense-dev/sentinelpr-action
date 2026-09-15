@@ -2,7 +2,7 @@
 # Marketplace Listing – SentinelPR (AI PR Reviewer)
 
 **Elevator pitch**  
-AI-powered, policy‑aware PR reviews that catch architecture anti‑patterns, security issues, and maintainability risks—before merge.
+AI-powered, policy‑aware PR reviews that catch architecture anti‑patterns, security issues, and maintainability risks, before merge.
 
 **Why teams use it**
 - High-signal comments (grouped by severity & file)
